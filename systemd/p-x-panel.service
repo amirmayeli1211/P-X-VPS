@@ -1,0 +1,26 @@
+[Unit]
+Description=P-X VPS private configuration panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=p-x
+Group=p-x
+WorkingDirectory=/opt/p-x/app
+EnvironmentFile=/etc/p-x/panel.env
+ExecStart=/opt/p-x/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
